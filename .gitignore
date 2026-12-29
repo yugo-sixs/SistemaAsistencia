@@ -1,19 +1,33 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
-.Python
+*$py.class
+
+# Entornos virtuales
 .venv/
 venv/
 env/
+ENV/
+backend/.venv/
 
-# Django
+# Django / archivos generados o sensibles
 *.log
+*.pot
+*.pyc
 db.sqlite3
+db.sqlite3-journal
 media/
-staticfiles/
+staticfile/
+backend/media/
+backend/staticfile/
 .env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
 
 # Flutter / Dart
 frontend/mobile/.dart_tool/
@@ -21,9 +35,15 @@ frontend/mobile/.flutter-plugins
 frontend/mobile/.flutter-plugins-dependencies
 frontend/mobile/.packages
 frontend/mobile/build/
+frontend/mobile/ios/Flutter/ephemeral/
+frontend/mobile/android/.gradle/
+mobile/.dart_tool/
+mobile/build/
 
-# IDE / OS
+# IDE / Sistema operativo
 .idea/
 .vscode/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
