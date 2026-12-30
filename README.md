@@ -118,6 +118,31 @@ python manage.py create_demo_users
 
 Estas credenciales son solo para desarrollo local. Cámbialas antes de usar el sistema en producción.
 
+## Superusuario fijo en código
+
+Para crear o actualizar el superusuario fijo `admin` con contraseña `lufiano`,
+desde `backend/` ejecuta:
+
+```bash
+python manage.py create_fixed_superuser
+```
+
+El comando está en
+`backend/attendance/management/commands/create_fixed_superuser.py`.
+La contraseña `lufiano` está escrita directamente en ese archivo.
+
+El usuario queda con `is_staff=True` e `is_superuser=True`, por lo que puede:
+
+- Entrar a `/admin/`.
+- Administrar usuarios, grupos, permisos y todos los modelos.
+- Entrar al panel especial de administrador del sistema.
+- Entrar al panel RH como superusuario.
+
+Esta credencial fija es únicamente para desarrollo, pruebas internas o una
+instalación controlada. No debe usarse en producción porque cualquier persona
+que tenga acceso al código conoce la contraseña. En producción, usa
+`python manage.py createsuperuser` y una contraseña única y segura.
+
 ## Endpoints principales
 
 Autenticación:
