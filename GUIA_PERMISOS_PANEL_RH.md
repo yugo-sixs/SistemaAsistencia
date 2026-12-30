@@ -28,6 +28,19 @@ Para crear el primer administrador:
 python manage.py createsuperuser
 ```
 
+También existe un comando fijo para desarrollo que crea o actualiza el
+superusuario `admin` con contraseña `lufiano`:
+
+```powershell
+python manage.py create_fixed_superuser
+```
+
+El comando está en
+`backend/attendance/management/commands/create_fixed_superuser.py`.
+La contraseña está escrita directamente en el código. No uses esta credencial
+fija en producción; allí crea el superusuario con `createsuperuser` y una
+contraseña única y segura.
+
 ## 2. Crear un grupo para RH
 
 1. En el admin, entra a **Grupos**.
