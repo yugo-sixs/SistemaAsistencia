@@ -25,3 +25,4 @@ class Command(BaseCommand):
                 "Superusuario fijo creado/actualizado: admin / lufiano"
             )
         )
+#/los cambios se suman 
