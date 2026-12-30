@@ -84,20 +84,53 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
+import os
+from urllib.parse import urlparse
+
+mysql_url = os.getenv("MYSQL_URL") or os.getenv("DATABASE_URL")
+
+if mysql_url:
+    parsed = urlparse(mysql_url)
+    db_name = (parsed.path or "").lstrip("/") or os.getenv("MYSQLDATABASE") or os.getenv("MYSQL_DATABASE", "asistencia_db")
+    db_user = parsed.username or os.getenv("MYSQLUSER") or os.getenv("MYSQL_USER", "asistencia_user")
+    db_password = parsed.password or os.getenv("MYSQLPASSWORD") or os.getenv("MYSQL_PASSWORD", "")
+    db_host = parsed.hostname or os.getenv("MYSQLHOST") or os.getenv("MYSQL_HOST", "127.0.0.1")
+    db_port = str(parsed.port or os.getenv("MYSQLPORT") or os.getenv("MYSQL_PORT", "3306"))
+else:
+    db_name = os.getenv("MYSQLDATABASE") or os.getenv("MYSQL_DATABASE", "asistencia_db")
+    db_user = os.getenv("MYSQLUSER") or os.getenv("MYSQL_USER", "asistencia_user")
+    db_password = os.getenv("MYSQLPASSWORD") or os.getenv("MYSQL_PASSWORD", "")
+    db_host = os.getenv("MYSQLHOST") or os.getenv("MYSQL_HOST", "127.0.0.1")
+    db_port = os.getenv("MYSQLPORT") or os.getenv("MYSQL_PORT", "3306")
 
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": os.getenv("MYSQL_DATABASE", "asistencia_db"),
-        "USER": os.getenv("MYSQL_USER", "asistencia_user"),
-        "PASSWORD": os.getenv("MYSQL_PASSWORD", "asistencia_password"),
-        "HOST": os.getenv("MYSQL_HOST", "127.0.0.1"),
-        "PORT": os.getenv("MYSQL_PORT", "3306"),
+        "NAME": os.getenv("MYSQL_DATABASE") or os.getenv("MYSQLDATABASE", "asistencia_db"),
+        "USER": os.getenv("MYSQL_USER") or os.getenv("MYSQLUSER", "asistencia_user"),
+        "PASSWORD": os.getenv("MYSQL_PASSWORD") or os.getenv("MYSQLPASSWORD", "asistencia_password"),
+        "HOST": os.getenv("MYSQL_HOST") or os.getenv("MYSQLHOST", "127.0.0.1"),
+        "PORT": os.getenv("MYSQL_PORT") or os.getenv("MYSQLPORT", "3306"),
         "OPTIONS": {
             "charset": "utf8mb4",
         },
     }
 }
+
+#DATABASES = {
+#   "default": {
+#       "ENGINE": "django.db.backends.mysql",
+#       "NAME": os.getenv("MYSQL_DATABASE", "asistencia_db"),
+#       "USER": os.getenv("MYSQL_USER", "asistencia_user"),
+#       "PASSWORD": os.getenv("MYSQL_PASSWORD", "asistencia_password"),
+#
+#      "HOST": os.getenv("MYSQL_HOST", "127.0.0.1"),
+#     "PORT": os.getenv("MYSQL_PORT", "3306"),
+    #    "OPTIONS": {
+    #       "charset": "utf8mb4",
+    #  },
+#   }
+#}
 
 if os.getenv("DJANGO_TEST_SQLITE", "0") == "1":
     DATABASES["default"] = {
